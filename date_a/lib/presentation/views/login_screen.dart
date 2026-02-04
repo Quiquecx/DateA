@@ -1,6 +1,6 @@
+import 'package:date_a/core/router/app_routes.dart';
 import 'package:flutter/material.dart';
-// Asegúrate de que estos paths coincidan con tu estructura de carpetas
-import 'package:date_a/domain/repositories/auth_repository.dart';
+import 'package:flutter/gestures.dart';
 import 'package:date_a/data/repositories/supabase_auth_repository_impl.dart';
 import 'package:date_a/presentation/viewmodels/login_viewmodel.dart';
 
@@ -24,12 +24,9 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   void initState() {
     super.initState();
-    // Inyección de dependencias manual
     loginVM = LoginViewModel(
       authRepository: SupabaseAuthRepositoryImpl(),
     );
-    
-    // Escuchamos los cambios para reconstruir la UI (cargando, etc.)
     loginVM.addListener(_onViewModelChange);
   }
 
@@ -40,12 +37,10 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   void dispose() {
     loginVM.removeListener(_onViewModelChange);
-    // Nota: loginVM.dispose() se encarga de los controladores de texto
     loginVM.dispose();
     super.dispose();
   }
 
-  // Método para manejar la acción de login y mostrar feedback visual
   void _handleLogin() async {
     final success = await loginVM.login();
     
@@ -251,13 +246,17 @@ class _LoginScreenState extends State<LoginScreen> {
   Widget _buildFooter() {
     return Center(
       child: RichText(
-        text: const TextSpan(
+        text:TextSpan(
           text: "¿No eres parte? ",
           style: TextStyle(color: whiteBase, fontSize: 13),
           children: [
             TextSpan(
               text: "REGÍSTRATE AQUÍ",
               style: TextStyle(color: prosperaGrow, fontWeight: FontWeight.w900, decoration: TextDecoration.underline),
+              recognizer: TapGestureRecognizer()
+                ..onTap = () {
+                  Navigator.pushNamed(context, AppRoutes.register);
+                },
             ),
           ],
         ),

@@ -48,17 +48,24 @@ class LoginViewModel extends ChangeNotifier {
       notifyListeners();
       return true; // Éxito
     } catch (e) {
-      // 4. Manejo de errores de autenticación
       _isLoading = false;
       
-      // Personalizamos el mensaje según el error (opcional)
-      if (e.toString().contains('Invalid login credentials')) {
+      // Convertimos el error a String para analizarlo
+      final errorString = e.toString();
+
+      if (errorString.contains('Invalid login credentials')) {
         _setErrorMessage("Correo o contraseña incorrectos.");
+      } else if (errorString.contains('Email not confirmed')) {
+        // ESTE ES EL CASO CLAVE
+        _setErrorMessage("Debes confirmar tu correo para poder entrar.");
+      } else if (errorString.contains('network_error') || errorString.contains('SocketException')) {
+        _setErrorMessage("Sin conexión a internet.");
       } else {
-        _setErrorMessage("Hubo un problema al conectar. Intenta de nuevo.");
+        // Por si pasa algo que no teníamos previsto
+        _setErrorMessage("Error inesperado. Intenta de nuevo.");
       }
       
-      return false; // Falló
+      return false; 
     }
   }
 
