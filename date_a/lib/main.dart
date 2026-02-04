@@ -14,18 +14,6 @@ void main() async {
     anonKey: ApiConstants.supabaseAnonKey,
   );
 
-  // --- AÑADE ESTO PARA PROBAR ---
-  final supabase = Supabase.instance.client;
-  try {
-    // Intentamos hacer una consulta simple a la tabla 'places' que creaste
-    // limit(1) es para no gastar recursos, solo queremos saber si responde
-    await supabase.from('places').select().limit(1);
-    print("✅ ¡CONEXIÓN EXITOSA! DateA ya habla con Supabase.");
-  } catch (e) {
-    print("❌ ERROR DE CONEXIÓN: $e");
-  }
-  // ------------------------------
-
   runApp(const ProviderScope(child: DateAApp()));
 }
 
